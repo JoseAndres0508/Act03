@@ -72,8 +72,44 @@ CREATE TABLE gold.AlertaSCD0 (
 GO
 
 /* ===================== SECCION B (Kendall) ===================== */
--- gold.HistClienteSCD4
--- gold.DimClienteSCD6
+
+/* SCD4: historial separado de cambios (correo, ciudad, segmento).
+   El script 05 escribe los cambios de correo; el 06, ciudad y segmento. */
+IF OBJECT_ID('gold.HistClienteSCD4') IS NULL
+CREATE TABLE gold.HistClienteSCD4 (
+    HistId         INT IDENTITY(1,1) NOT NULL,
+    id_cliente     INT           NOT NULL,
+    Atributo       VARCHAR(50)   NOT NULL,   -- 'correo' | 'ciudad' | 'segmento'
+    ValorAnterior  NVARCHAR(200) NULL,
+    ValorNuevo     NVARCHAR(200) NULL,
+    FechaCambio    DATE          NOT NULL,
+    LoteCargaId    INT           NOT NULL REFERENCES etl.LoteCarga(LoteCargaId),
+    CONSTRAINT PK_gold_HistClienteSCD4 PRIMARY KEY (HistId)
+);
+GO
+
+/* SCD6 = SCD2 (segmento: una fila por version) + SCD1 (ciudad_actual se sobrescribe
+   en TODAS las versiones del cliente) + SCD3 (ciudad_anterior).
+   FechaFin de la version vigente = 9999-12-31 (igual que SCD2). */
+IF OBJECT_ID('gold.DimClienteSCD6') IS NULL
+CREATE TABLE gold.DimClienteSCD6 (
+    ClienteSK        INT IDENTITY(1,1) NOT NULL,
+    id_cliente       INT           NOT NULL,
+    segmento         NVARCHAR(100) NOT NULL,
+    ciudad_actual    NVARCHAR(100) NOT NULL,
+    ciudad_anterior  NVARCHAR(100) NULL,
+    FechaInicio      DATE          NOT NULL,
+    FechaFin         DATE          NOT NULL CONSTRAINT DF_DimClienteSCD6_FechaFin DEFAULT ('9999-12-31'),
+    EsActual         BIT           NOT NULL CONSTRAINT DF_DimClienteSCD6_EsActual DEFAULT (1),
+    LoteCargaId      INT           NOT NULL REFERENCES etl.LoteCarga(LoteCargaId),
+    CONSTRAINT PK_gold_DimClienteSCD6 PRIMARY KEY (ClienteSK)
+);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'UX_DimClienteSCD6_Actual' AND object_id = OBJECT_ID('gold.DimClienteSCD6'))
+    CREATE UNIQUE INDEX UX_DimClienteSCD6_Actual
+        ON gold.DimClienteSCD6 (id_cliente) WHERE EsActual = 1;
 GO
 
 -- Verificacion
