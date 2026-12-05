@@ -1,0 +1,20 @@
+id_cliente,nombre,correo,ciudad,segmento,fecha_registro,fecha_actualizacion
+1,Ana Rojas,ana.rojas@correo.test,San Carlos,Oro,2024-01-15,2026-12-03
+6,Diego Castro,diego.castro@correo.test,Liberia,Básico,2024-04-28,2026-12-03
+8,Andrés Alfaro,andres.alfaro@correo.test,Limón,Plata,2024-06-09,2026-12-03
+10,José Chaves,jose.chaves@correo.test,Grecia,Oro,2024-08-05,2026-12-03
+12,Ricardo Salas,ricardo.salas@correo.test,Alajuela,Básico,2024-10-01,2026-12-03
+3,María Solís,maria.solis@nuevo.test,Heredia,Básico,2024-02-20,2026-12-03
+5,Sofía Jiménez,sofia.jimenez@correo.test,Cartago,Oro,2024-04-02,2026-12-03
+7,Valeria Quesada,valeria.quesada@correo.test,San Carlos,Oro,2024-05-16,2026-12-03
+9,Gabriela Araya,gabriela.araya@correo.test,Alajuela,Plata,2024-07-21,2026-12-03
+2,Luis Mora,luis.mora@correo.test,Alajuela,Plata,2025-06-01,2026-12-03
+4,  Carlos Vargas ,  CARLOS.VARGAS@correo.test ,San José ,Oro,2024-03-11,2026-12-03
+16,Laura Méndez,laura.mendez@correo.test,Heredia,Básico,2026-12-01,2026-12-03
+17,Esteban Rojas,esteban.rojas@correo.test,Liberia,Plata,2026-12-02,2026-12-03
+17,Esteban Rojas,esteban.rojas2@correo.test,Liberia,Plata,2026-12-02,2026-12-03
+,Mario Pérez,mario.perez@correo.test,Cartago,Oro,2026-12-02,2026-12-03
+18,Lucía Navarro,lucia.navarro-correo.test,Limón,Plata,2026-12-02,2026-12-03
+19,Kevin Soto,kevin.soto@correo.test,Puntarenas,,2026-12-02,2026-12-03
+20,Silvia Rodríguez,silvia.rodriguez@correo.test,San José,Oro,2026-13-40,2026-12-03
+A21,Pablo Fallas,pablo.fallas@correo.test,Grecia,Básico,2026-12-02,2026-12-03
