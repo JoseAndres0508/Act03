@@ -7,7 +7,7 @@
 USE Act03_Medallion;
 GO
 
-DECLARE @RutaCarpeta   NVARCHAR(260) = N'C:\Users\sebas\OneDrive\Desktop\Act03\data\source\';
+DECLARE @RutaCarpeta   NVARCHAR(260) = N'C:\dev\base de datos\Act03\data\source\';
 DECLARE @NombreArchivo NVARCHAR(260) = N'clientes_lote_inicial.csv';   -- o clientes_lote_posterior.csv
 DECLARE @RutaCompleta  NVARCHAR(520) = @RutaCarpeta + @NombreArchivo;
 DECLARE @LoteCargaId   INT;
