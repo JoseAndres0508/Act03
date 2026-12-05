@@ -26,6 +26,11 @@ GO
 
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
+
+-- Limpiar temporales de una ejecucion anterior en la misma ventana de SSMS
+DROP TABLE IF EXISTS #S;
+DROP TABLE IF EXISTS #CambioCiudad;
+DROP TABLE IF EXISTS #CambioSeg;
 SET QUOTED_IDENTIFIER ON;  -- requerido para escribir en tablas con indice filtrado
 
 /* Dejar en NULL para procesar el ultimo lote de Silver */

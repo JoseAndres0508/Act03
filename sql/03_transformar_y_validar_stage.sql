@@ -13,14 +13,20 @@
 
    Re-ejecutable: si el lote ya tiene filas en stage, se borran y se recalculan
    (Silver es derivado de Bronze; Bronze nunca se modifica).
-   No cambia Estado/FechaFin del lote en caso de exito (eso lo maneja 02),
-   solo lo marca 'ERROR' si algo falla aqui.
+   Si termina bien deja el lote en 'OK' (recupera un intento fallido);
+   si algo falla aqui lo marca 'ERROR'.
    ===================================================================== */
 USE Act03_Medallion;
 GO
 
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
+
+-- Limpiar temporales de una ejecucion anterior en la misma ventana de SSMS
+DROP TABLE IF EXISTS #Limpio;
+DROP TABLE IF EXISTS #Parsed;
+DROP TABLE IF EXISTS #Eval;
+DROP TABLE IF EXISTS #Rank;
 
 /* Dejar en NULL para procesar el ultimo lote; o poner un LoteCargaId para reprocesar uno */
 DECLARE @LoteCargaId INT = NULL;
@@ -140,7 +146,8 @@ BEGIN TRY
         THROW 50002, 'Los conteos no cuadran: Bronze <> Stage + Rechazadas', 1;
 
     UPDATE etl.LoteCarga
-    SET FilasStage = @Stage, FilasRechazadas = @Rech
+    SET FilasStage = @Stage, FilasRechazadas = @Rech,
+        Estado = 'OK', FechaFin = SYSDATETIME()   -- si un intento anterior de 03 lo dejo en ERROR, se recupera
     WHERE LoteCargaId = @LoteCargaId;
 
     COMMIT TRANSACTION;
