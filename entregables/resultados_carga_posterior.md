@@ -16,14 +16,14 @@ Captura: `evidencias/posterior_01_lote.png`
 
 ## 2. Registros rechazados en Silver
 
-| id_cliente | Caso en el CSV | Motivo esperado | Motivo obtenido |
+| id_cliente | Caso en el CSV | Motivo esperado (texto de `03`) | Motivo obtenido |
 |---|---|---|---|
-| (vacío) | Mario Pérez sin id | id_cliente vacío | |
-| 18 | `lucia.navarro-correo.test` | correo sin @ | |
-| 19 | segmento vacío | segmento vacío | |
-| 20 | `fecha_registro = 2026-13-40` | fecha inválida | |
-| A21 | id no numérico | id_cliente no numérico | |
-| 17 | segunda fila del mismo id | DUPLICADO | |
+| (vacío) | Mario Pérez sin id | `id_cliente vacio` | |
+| 18 | `lucia.navarro-correo.test` | `correo invalido (formato)` | |
+| 19 | segmento vacío | `segmento vacio` | |
+| 20 | `fecha_registro = 2026-13-40` | `fecha_registro invalida (esperado YYYY-MM-DD)` | |
+| A21 | id no numérico | `id_cliente no numerico` | |
+| 17 | primera fila del id (`esteban.rojas@correo.test`) | `DUPLICADO: …` (empatan en `fecha_actualizacion` y `03` conserva la fila más tardía del archivo, `esteban.rojas2@correo.test`) | |
 
 Captura: `evidencias/posterior_02_rechazados.png`
 
@@ -31,7 +31,7 @@ Captura: `evidencias/posterior_02_rechazados.png`
 
 | id_cliente | Cambio en el archivo | Método | Resultado esperado | Obtenido |
 |---|---|---|---|---|
-| 16, 17 | Clientes nuevos | Inserción | Fila nueva en `DimCliente`, `DimClienteSCD2` y `DimClienteSCD6` | |
+| 16, 17 | Clientes nuevos | Inserción | Fila nueva en `DimCliente`, `DimClienteSCD2` y `DimClienteSCD6` (el 17 con correo `esteban.rojas2@correo.test`) | |
 | 3 | Correo nuevo | SCD1 + SCD4 | Correo sobrescrito en `DimCliente`; una fila en `HistClienteSCD4` | |
 | 5 | Segmento Plata → Oro | SCD2 + SCD6 + SCD4 | Versión anterior cerrada (`EsActual = 0`) y una nueva vigente | |
 | 7 | Ciudad Puntarenas → San Carlos | SCD3 + SCD6 + SCD4 | `ciudad_actual = San Carlos`, `ciudad_anterior = Puntarenas` | |
