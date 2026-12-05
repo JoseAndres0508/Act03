@@ -1,0 +1,16 @@
+id_cliente,nombre,correo,ciudad,segmento,fecha_registro,fecha_actualizacion
+1,Ana Rojas,ana.rojas@correo.test,San Carlos,Oro,2024-01-15,2026-11-30
+2,Luis Mora,luis.mora@correo.test,Alajuela,Plata,2024-02-03,2026-11-30
+3,María Solís,maria.solis@correo.test,Heredia,Básico,2024-02-20,2026-11-30
+4,Carlos Vargas,carlos.vargas@correo.test,San José,Oro,2024-03-11,2026-11-30
+5,Sofía Jiménez,sofia.jimenez@correo.test,Cartago,Plata,2024-04-02,2026-11-30
+6,Diego Castro,diego.castro@correo.test,Liberia,Básico,2024-04-28,2026-11-30
+7,Valeria Quesada,valeria.quesada@correo.test,Puntarenas,Oro,2024-05-16,2026-11-30
+8,Andrés Alfaro,andres.alfaro@correo.test,Limón,Plata,2024-06-09,2026-11-30
+9,Gabriela Araya,gabriela.araya@correo.test,San Carlos,Básico,2024-07-21,2026-11-30
+10,José Chaves,jose.chaves@correo.test,Grecia,Oro,2024-08-05,2026-11-30
+11,Paola Herrera,paola.herrera@correo.test,Heredia,Plata,2024-09-14,2026-11-30
+12,Ricardo Salas,ricardo.salas@correo.test,Alajuela,Básico,2024-10-01,2026-11-30
+13,Daniela Brenes,daniela.brenes@correo.test,San José,Oro,2024-11-19,2026-11-30
+14,Fernando Ulate,fernando.ulate@correo.test,Cartago,Plata,2025-01-08,2026-11-30
+15,Natalia Campos,natalia.campos@correo.test,San Carlos,Básico,2025-02-26,2026-11-30
